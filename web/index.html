@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Local Voice Agent</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel">
+        <header class="topbar">
+          <div>
+            <h1>Piklu</h1>
+          </div>
+          <div class="top-actions">
+            <button id="connectBtn" class="btn small">Connect</button>
+            <div class="status-pill">
+              <span class="status-dot"></span>
+              <span id="status">Disconnected</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="layout">
+          <div class="col">
+            <section class="card connect-card">
+              <div class="controls">
+                <button id="talkBtn" class="btn large ghost" disabled>Talk</button>
+                <button id="stopBtn" class="btn large danger" disabled>Stop Talking</button>
+              </div>
+              <div class="meter">
+                <div id="meterFill"></div>
+              </div>
+            </section>
+
+            <section class="card chat">
+              <div class="bubble user">
+                <div id="transcriptText">—</div>
+                <div class="bubble-meta">User</div>
+              </div>
+              <div class="bubble agent">
+                <div id="agentTranscriptText">—</div>
+                <div class="bubble-meta">Agent</div>
+              </div>
+            </section>
+          </div>
+
+          <div class="col">
+            <section class="card latency">
+              <div class="card-head">Latency Breakdown</div>
+              <div class="lat-row">
+                <span>STT</span>
+                <div class="bar"><span id="sttBar"></span></div>
+                <span id="sttMs">—</span>
+              </div>
+              <div class="lat-row">
+                <span>LLM</span>
+                <div class="bar"><span id="llmBar"></span></div>
+                <span id="llmMs">—</span>
+              </div>
+              <div class="lat-row">
+                <span>TTS</span>
+                <div class="bar"><span id="ttsBar"></span></div>
+                <span id="ttsMs">—</span>
+              </div>
+              <div class="util">
+                <div class="util-item">CPU: <span id="cpuUtil">—</span>%</div>
+                <div class="util-item">RAM: <span id="memUtil">—</span>%</div>
+                <div class="util-item">GPU: <span id="gpuUtil">—</span>%</div>
+                <div class="util-item">VRAM: <span id="gpuMemUtil">—</span> GB</div>
+              </div>
+              <div class="stats-table">
+                <div class="stats-head">Total latency</div>
+                <div id="totalMs">—</div>
+                <div class="stats-head">Input chars</div>
+                <div id="inputChars">—</div>
+                <div class="stats-head">Output chars</div>
+                <div id="outputChars">—</div>
+                <div class="stats-head">TTFT</div>
+                <div id="ttftMs">—</div>
+                <div class="stats-head">RTF</div>
+                <div id="rtfVal">—</div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <audio id="remoteAudio" autoplay></audio>
+      </section>
+    </main>
+
+    <script type="module" src="app.js?v=2"></script>
+  </body>
+</html>

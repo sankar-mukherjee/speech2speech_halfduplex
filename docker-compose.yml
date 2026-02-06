@@ -1,0 +1,56 @@
+services:
+  redis:
+    image: redis:7
+    container_name: livekit-redis
+    ports:
+      - "6379:6379"
+
+  livekit:
+    image: livekit/livekit-server:latest
+    container_name: livekit-server
+    command: ["--config", "/etc/livekit.yaml"]
+    ports:
+      - "7880:7880"
+      - "7881:7881"
+      - "7882:7882/udp"
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml:ro
+    depends_on:
+      - redis
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: s2s-backend
+    ports:
+      - "8000:8000"
+    environment:
+      LIVEKIT_URL: ws://livekit:7880
+      LIVEKIT_PUBLIC_URL: ws://localhost:7880
+      LIVEKIT_API_KEY: devkey
+      LIVEKIT_API_SECRET: devsecretdevsecretdevsecretdevsecret
+      LIVEKIT_ROOM: local-room
+      STT_MODEL: /app/.cache/model/stt/Systran__faster-whisper-small
+      STT_DEVICE: cuda
+      STT_COMPUTE_TYPE: int8_float16
+      STT_LANGUAGE: en
+      LLM_MODEL_PATH: /app/.cache/model/llm/qwen2.5-3b-instruct-q5_k_m.gguf
+      LLM_MAX_TOKENS: 192
+      LLM_TEMPERATURE: 0.2
+      LLM_N_CTX: 2048
+      LLM_THREADS: 6
+      LLM_N_GPU_LAYERS: -1
+      AUDIO_SAMPLE_RATE: 16000
+      BARGE_IN: "0"
+      TTS_BACKEND: kokoro
+      KOKORO_VOICE: af_bella
+      KOKORO_LANG: a
+      HF_HOME: /app/.cache/model
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    volumes:
+      - ./.cache/model:/app/.cache/model
+    depends_on:
+      - livekit
+    runtime: nvidia

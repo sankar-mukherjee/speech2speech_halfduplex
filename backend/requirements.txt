@@ -1,0 +1,14 @@
+fastapi==0.115.6
+uvicorn[standard]==0.30.6
+livekit==1.0.23
+livekit-api==1.1.0
+numpy==1.26.4
+scipy==1.13.1
+soundfile==0.12.1
+webrtcvad==2.0.10
+faster-whisper==1.0.3
+huggingface_hub==0.27.1
+pathvalidate==3.2.0
+kokoro>=0.9.4
+psutil==6.1.0
+nvidia-ml-py3==7.352.0
