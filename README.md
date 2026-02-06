@@ -37,8 +37,4 @@ All runtime knobs are in `docker-compose.yml`. Highlights:
 ## Notes
 - GPU inside Docker requires NVIDIA Container Toolkit on the host.
 - If GPU access is not available in Docker, set `STT_DEVICE=cpu` in `docker-compose.yml`.
-
-## Notes
-- If CUDA isn’t available, set `STT_DEVICE=cpu`.
 - If you want faster responses, use a smaller LLM and lower `LLM_MAX_TOKENS`.
-- Use a 16kHz Piper model to avoid resampling (or keep resampling on).
